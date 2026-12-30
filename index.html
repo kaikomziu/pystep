@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyStep — 一から学ぶ Python</title>
+<meta name="description" content="ブラウザで書いて、実行して、採点。インストール不要で Python を一から学べます。">
+<link rel="stylesheet" href="css/style.css?v=1.0.0">
+</head>
+<body>
+<header>
+  <a class="logo" href="#/">Py<span>Step</span></a>
+  <nav>
+    <a href="#/">レッスン一覧</a>
+    <a href="#/free">自由に書く</a>
+  </nav>
+  <span id="engine" class="engine">Python を準備中…</span>
+  <span id="cloud" class="engine"></span>
+  <button id="account" class="btn small" type="button" hidden>👤 ログイン</button>
+</header>
+<main id="app"></main>
+<footer>
+  PyStep v1.0.0 ・ 制作: かるわか ・ AI（Claude Code）で作成<br>
+  Python の実行には <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a> を使っています。
+  進み具合はこのブラウザに保存されます。かるわかGAMESアカウントでログインすると、クラウドにも保存されます。
+</footer>
+<script src="https://kaikomziu.github.io/game-links/js/karuwaka-account.js" data-badge="off"></script>
+<script src="js/parse.js?v=1.0.0"></script>
+<script src="js/cloud.js?v=1.0.0"></script>
+<script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

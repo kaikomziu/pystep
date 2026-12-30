@@ -1,0 +1,990 @@
+# 表示と計算
+
+## print1 | はじめての表示
+@explain
+Python は、上の行から順番に命令を実行します。
+画面に文字を出す命令が `print()` です。
+
+```
+print("こんにちは")
+```
+
+文字は `"` で囲みます。記号はすべて**半角**で打ちます。
+@luau
+Luau と同じ `print("こんにちは")` です。
+@scratch
+「(こんにちは) と言う」ブロックにあたります。
+@task
+`Hello, Python` と表示してください。
+@hint
+大文字と小文字、カンマの後ろの半角スペースもそのまま打ちます。
+@starter
+# ここにコードを書こう
+@solution
+print("Hello, Python")
+@test
+{"out": "Hello, Python"}
+
+## print2 | 何行も表示する
+@explain
+`print()` を並べると、上から順に1行ずつ表示されます。
+`#` より右は**コメント**で、実行されません。
+
+```
+# これはメモ
+print("1行目")
+print("2行目")
+```
+@luau
+コメントは `--` ではなく `#` を使います。
+@scratch
+ブロックを縦につなげるのと同じです。
+@task
+`朝`、`昼`、`夜` を、この順で3行に表示してください。
+@starter
+print("朝")
+@solution
+print("朝")
+print("昼")
+print("夜")
+@test
+{"out": "朝\n昼\n夜"}
+
+## calc | 計算する
+@explain
+`" "` で囲まないと、計算してから表示します。
+
+```
+print(3 + 5)     # 8
+print("3 + 5")   # 3 + 5
+```
+
+- `+` 足す、`-` 引く
+- `*` かける、`/` 割る（答えは小数）
+- `//` 割り算の商、`%` 余り
+- `**` 累乗（`2 ** 3` は 8）
+@luau
+`//` と `%` は Luau と同じです。累乗は `^` ではなく `**` です。
+@scratch
+緑の「演算」ブロックです。`%` は「( ) を ( ) で割った余り」です。
+@task
+1日が何秒かを計算して表示してください（24時間 × 60分 × 60秒）。
+@starter
+# かけ算の記号は *
+@solution
+print(24 * 60 * 60)
+@test
+{"out": "86400"}
+@need
+\*
+かけ算の `*` を使って、Python に計算させよう
+
+## calc2 | 商と余り
+@explain
+「100個を7人で分ける」ような場面では、`//` と `%` を使います。
+
+```
+print(17 // 5)  # 3（1人分）
+print(17 % 5)   # 2（余り）
+```
+@luau
+Luau の `//` と `%` と同じ動きです。
+@scratch
+「余り」はブロックがあります。商は「切り下げ(( ) / ( ))」で作ります。
+@task
+お菓子100個を7人で分けます。**1人分**と**余り**を、2行で表示してください。
+@starter
+# 1行目は1人分、2行目は余り
+@solution
+print(100 // 7)
+print(100 % 7)
+@test
+{"out": "14\n2"}
+@need
+%
+余りを求める `%` を使おう
+
+# 変数
+
+## var1 | 変数を作る
+@explain
+**変数**は、値につける名前です。`=` は「右の値を、左の名前に入れる」という意味です。
+
+```
+name = "たろう"
+print(name)
+```
+
+変数を表示するときは `" "` を付けません。
+@luau
+`local` は書きません。`name = "たろう"` だけで作れます。
+@scratch
+「[name v] を (たろう) にする」と同じです。
+@task
+変数 `food` に `りんご` を入れて、`food` を表示してください。
+@starter
+food =
+@solution
+food = "りんご"
+print(food)
+@test
+{"out": "りんご"}
+@need
+food\s*=
+`food` という変数を作ろう
+@need
+print\(\s*food\s*\)
+`print(food)` で変数を表示しよう
+
+## var2 | 値を変える
+@explain
+変数の値は、あとから入れ直せます。
+
+```
+score = 10
+score = score + 5
+score += 5        # 上と同じ書き方
+print(score)      # 20
+```
+@luau
+`+=` は Luau と同じです。
+@scratch
+「[score v] を (5) ずつ変える」が `score += 5` です。
+@task
+`coin` を 100 にしたあと、`+=` で 50 増やし、表示してください。
+@starter
+coin = 100
+@solution
+coin = 100
+coin += 50
+print(coin)
+@test
+{"out": "150"}
+@need
+\+=
+`+=` を使って増やそう
+
+## fstr | f文字列
+@explain
+文字列の前に `f` を付けると、`{ }` の中に変数や計算式を書けます。
+
+```
+name = "たろう"
+age = 15
+print(f"{name}は{age}歳です")
+```
+@luau
+Luau の `` `{name}は{age}歳` `` にあたります。
+@scratch
+「( ) と ( )」ブロックを何個も重ねる代わりです。
+@task
+`name` と `age` を使って、`はなこは12歳です` と表示してください。
+@starter
+name = "はなこ"
+age = 12
+@solution
+name = "はなこ"
+age = 12
+print(f"{name}は{age}歳です")
+@test
+{"out": "はなこは12歳です"}
+@need
+f["']
+f文字列（`f"..."`）を使おう
+
+# 入力と型
+
+## input1 | 入力してもらう
+@explain
+`input()` は、文字が入力されるまで待って、その文字を返します。
+
+```
+name = input("名前は？")
+print(f"こんにちは、{name}さん")
+```
+
+実行すると、下の実行結果に入力欄が出ます。入力して Enter を押してください。
+@luau
+Roblox の TextBox にあたる機能が、1行で書けます。
+@scratch
+「( ) と聞いて待つ」と「答え」が1つになったものです。
+@task
+名前を入力してもらい、`○○さん、ようこそ` と表示してください（○○は入力した名前）。
+@starter
+name = input("名前は？")
+@solution
+name = input("名前は？")
+print(f"{name}さん、ようこそ")
+@test
+{"in": ["ゆき"], "out": "ゆきさん、ようこそ"}
+@test
+{"in": ["Ken"], "out": "Kenさん、ようこそ"}
+
+## int1 | 文字を数に変える
+@explain
+`input()` の結果は、数字を打っても**文字**です。
+計算するときは `int()` で整数に変えます。
+
+```
+age = int(input("年齢は？"))
+print(age + 1)
+```
+
+小数は `float()`、数を文字にするのは `str()` です。
+@luau
+`int()` は `tonumber()` に近いですが、数でない文字だとエラーで止まります。
+@scratch
+Scratch は自動で数にしてくれますが、Python は自分で変えます。
+@task
+数を2つ入力してもらい、**足し算の結果**を表示してください。
+@starter
+a = input("1つ目")
+b = input("2つ目")
+print(a + b)
+@solution
+a = int(input("1つ目"))
+b = int(input("2つ目"))
+print(a + b)
+@test
+{"in": ["3", "5"], "out": "8"}
+@test
+{"in": ["10", "20"], "out": "30"}
+
+## type1 | 型
+@explain
+値には種類（**型**）があります。
+
+- `int` 整数（`10`）
+- `float` 小数（`1.5`）
+- `str` 文字列（`"abc"`）
+- `bool` 真偽値（`True` / `False`）
+
+`type()` で調べられます。文字と数は `+` でつなげません。
+
+```
+print(type(10))          # <class 'int'>
+print("年齢" + str(15))  # 年齢15
+```
+@luau
+`True` `False` は大文字で始まります。`nil` にあたるのは `None` です。
+@scratch
+Scratch では意識しない部分です。
+@task
+`"合計: "` と数の `30` を、`str()` を使ってつなげて表示してください（`合計: 30`）。
+@starter
+total = 30
+@solution
+total = 30
+print("合計: " + str(total))
+@test
+{"out": "合計: 30"}
+@need
+str\(
+`str()` で数を文字に変えよう
+
+# 条件分岐
+
+## if1 | if
+@explain
+条件が正しいときだけ実行します。
+
+```
+age = 20
+if age >= 18:
+    print("大人")
+```
+
+- 条件の後ろに `:` を付けます
+- 中身は**半角スペース4つ**で字下げします
+- `end` は書きません
+@luau
+`then` の代わりが `:`、`end` の代わりが字下げです。
+@scratch
+「もし〜なら」の中に入れる形が、字下げです。
+@task
+点数を入力してもらい、80以上なら `合格` と表示してください。80より下なら何も表示しません。
+@starter
+score = int(input("点数は？"))
+@solution
+score = int(input("点数は？"))
+if score >= 80:
+    print("合格")
+@test
+{"in": ["90"], "out": "合格"}
+@test
+{"in": ["80"], "out": "合格"}
+@test
+{"in": ["40"], "out": ""}
+
+## if2 | else と ==
+@explain
+当てはまらないときは `else:` です。
+「等しい」は `==`、「違う」は `!=` で調べます。`=` は「入れる」なので注意。
+
+```
+if n % 2 == 0:
+    print("偶数")
+else:
+    print("奇数")
+```
+@luau
+`~=` は `!=` になります。
+@scratch
+「もし〜なら、でなければ」です。
+@task
+数を入力してもらい、偶数なら `偶数`、奇数なら `奇数` と表示してください。
+@starter
+n = int(input("数を入れてね"))
+@solution
+n = int(input("数を入れてね"))
+if n % 2 == 0:
+    print("偶数")
+else:
+    print("奇数")
+@test
+{"in": ["4"], "out": "偶数"}
+@test
+{"in": ["7"], "out": "奇数"}
+@test
+{"in": ["0"], "out": "偶数"}
+
+## elif | elif
+@explain
+条件が3つ以上なら `elif` を使います。順番は `if` → `elif` → `else` です。
+上から調べて、**最初に当てはまった所だけ**が実行されます。
+
+```
+if score >= 80:
+    print("すごい")
+elif score >= 50:
+    print("合格")
+else:
+    print("もう一回")
+```
+@luau
+`elseif` は `elif` です。
+@scratch
+「でなければ」の中に、もう1つ「もし」を入れる形です。
+@task
+数を入力してもらい、正の数なら `プラス`、負の数なら `マイナス`、0なら `ゼロ` と表示してください。
+@starter
+n = int(input("数を入れてね"))
+@solution
+n = int(input("数を入れてね"))
+if n > 0:
+    print("プラス")
+elif n < 0:
+    print("マイナス")
+else:
+    print("ゼロ")
+@test
+{"in": ["5"], "out": "プラス"}
+@test
+{"in": ["-3"], "out": "マイナス"}
+@test
+{"in": ["0"], "out": "ゼロ"}
+@need
+elif
+`elif` を使ってみよう
+
+## andor | and / or / not
+@explain
+条件は組み合わせられます。
+
+- `a and b` … 両方正しい
+- `a or b` … どちらかが正しい
+- `not a` … 反対
+
+```
+if age >= 13 and age <= 18:
+    print("10代")
+```
+@luau
+Luau と同じ `and` `or` `not` です。
+@scratch
+緑の「かつ」「または」「ではない」です。
+@task
+年齢を入力してもらい、6以下**または**65以上なら `無料`、それ以外は `有料` と表示してください。
+@starter
+age = int(input("年齢は？"))
+@solution
+age = int(input("年齢は？"))
+if age <= 6 or age >= 65:
+    print("無料")
+else:
+    print("有料")
+@test
+{"in": ["5"], "out": "無料"}
+@test
+{"in": ["70"], "out": "無料"}
+@test
+{"in": ["6"], "out": "無料"}
+@test
+{"in": ["30"], "out": "有料"}
+
+# くり返し
+
+## for1 | for
+@explain
+決まった回数くり返すときは `for` と `range()` を使います。
+
+```
+for i in range(3):
+    print(i)       # 0, 1, 2
+```
+
+`range(3)` は **0 から 2** までです。
+@luau
+`for i = 0, 2 do` にあたります。
+@scratch
+「(3) 回繰り返す」です。
+@task
+`やっほー` を5回表示してください。
+@starter
+# for を使おう
+@solution
+for i in range(5):
+    print("やっほー")
+@test
+{"out": "やっほー\nやっほー\nやっほー\nやっほー\nやっほー"}
+@need
+\bfor\b
+`for` でくり返そう
+
+## for2 | range の範囲
+@explain
+`range(始め, 終わり)` は、**終わりの1つ手前**まで数えます。
+
+```
+for i in range(1, 4):
+    print(i)       # 1, 2, 3
+```
+@luau
+`for i = 1, 3 do` は `range(1, 4)` です。終わりに +1 します。
+@scratch
+変数を1ずつ増やしながら繰り返すのと同じです。
+@task
+1から10までの数を、1行に1つずつ表示してください。
+@starter
+for i in range(10):
+    print(i)
+@solution
+for i in range(1, 11):
+    print(i)
+@test
+{"out": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10"}
+@need
+\bfor\b
+`for` でくり返そう
+
+## sum | 合計を求める
+@explain
+「箱を0にしておいて、足していく」形はよく使います。
+
+```
+total = 0
+for i in range(1, 4):
+    total += i
+print(total)   # 6
+```
+
+最後の `print` は**字下げしない**ので、くり返しの後に1回だけ実行されます。
+@luau
+考え方は Luau と同じです。
+@scratch
+変数「合計」を0にして、繰り返しの中で変えるのと同じです。
+@task
+1から100までの合計を表示してください。
+@starter
+total = 0
+@solution
+total = 0
+for i in range(1, 101):
+    total += i
+print(total)
+@test
+{"out": "5050"}
+@need
+\bfor\b|sum\(
+`for` でくり返して足そう
+
+## while | while
+@explain
+`while` は、条件が正しい間くり返します。
+
+```
+n = 3
+while n > 0:
+    print(n)
+    n -= 1
+```
+
+条件がずっと正しいと終わりません。このサイトでは数秒で自動停止します。
+@luau
+`while n > 0 do` と同じです。
+@scratch
+「〜まで繰り返す」は条件が逆です。`while` は「正しい間」くり返します。
+@task
+`5 4 3 2 1` を1行ずつ表示し、最後に `発射` と表示してください。`while` を使います。
+@starter
+n = 5
+@solution
+n = 5
+while n > 0:
+    print(n)
+    n -= 1
+print("発射")
+@test
+{"out": "5\n4\n3\n2\n1\n発射"}
+@need
+\bwhile\b
+`while` を使おう
+
+## fizz | FizzBuzz
+@explain
+ここまでの総まとめです。`break` でくり返しを抜ける、`continue` で次の回へ進むこともできます。
+
+```
+for i in range(10):
+    if i == 3:
+        break
+    print(i)       # 0, 1, 2
+```
+@luau
+`break` と `continue` は Luau と同じです。
+@scratch
+繰り返しの中に「もし」を入れます。
+@task
+1から15まで順に表示します。ただし3の倍数は `Fizz`、5の倍数は `Buzz`、両方の倍数は `FizzBuzz` にします。
+@hint
+「両方の倍数」を一番上で調べます。
+@starter
+for i in range(1, 16):
+    print(i)
+@solution
+for i in range(1, 16):
+    if i % 15 == 0:
+        print("FizzBuzz")
+    elif i % 3 == 0:
+        print("Fizz")
+    elif i % 5 == 0:
+        print("Buzz")
+    else:
+        print(i)
+@test
+{"out": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"}
+
+# リスト
+
+## list1 | リストを作る
+@explain
+**リスト**は、値を順番に並べたものです。番号は **0** から始まります。
+
+```
+fruits = ["りんご", "みかん", "ぶどう"]
+print(fruits[0])    # りんご
+print(fruits[-1])   # ぶどう（後ろから1番目）
+print(len(fruits))  # 3
+```
+@luau
+テーブル `{"a", "b"}` は `[ ]` で書き、番号は1ではなく**0**から。`#t` は `len(t)` です。
+@scratch
+「リスト」です。Scratch は1番目から、Python は0番目から数えます。
+@task
+`colors` の**2番目**（みどり）と、**個数**を2行で表示してください。
+@starter
+colors = ["あか", "みどり", "あお"]
+@solution
+colors = ["あか", "みどり", "あお"]
+print(colors[1])
+print(len(colors))
+@test
+{"out": "みどり\n3"}
+@need
+len\(
+個数は `len()` で調べよう
+
+## list2 | 追加と削除
+@explain
+```
+items = ["剣"]
+items.append("盾")   # 後ろに追加
+items.remove("剣")   # 削除
+print(items)         # ['盾']
+```
+@luau
+`table.insert(t, v)` が `t.append(v)` です。
+@scratch
+「( ) を [リスト] に追加する」が `append` です。
+@task
+`bag` に `パン` を追加して、`石` を削除し、`bag` を表示してください。
+@starter
+bag = ["地図", "石"]
+@solution
+bag = ["地図", "石"]
+bag.append("パン")
+bag.remove("石")
+print(bag)
+@test
+{"out": "['地図', 'パン']"}
+@need
+append\(
+`append` で追加しよう
+@need
+remove\(|pop\(|del\s
+`remove` で削除しよう
+
+## list3 | リストをくり返す
+@explain
+`for` で、中身を1つずつ取り出せます。
+
+```
+for f in fruits:
+    print(f)
+```
+@luau
+`for _, f in ipairs(fruits) do` にあたります。
+@scratch
+番号を1ずつ増やして「( ) 番目」を取り出す代わりです。
+@task
+`scores` の点数の**合計**と**一番大きい点**を2行で表示してください。
+@hint
+`sum()` と `max()` が使えます。`for` で自分で作ってもOKです。
+@starter
+scores = [72, 95, 60, 88]
+@solution
+scores = [72, 95, 60, 88]
+total = 0
+for s in scores:
+    total += s
+print(total)
+print(max(scores))
+@test
+{"out": "315\n95"}
+
+# 辞書
+
+## dict1 | 辞書
+@explain
+**辞書**は、「名前」と「値」の組を並べたものです。
+
+```
+price = {"りんご": 120, "みかん": 80}
+print(price["りんご"])   # 120
+price["ぶどう"] = 300     # 追加
+```
+@luau
+`{りんご = 120}` のテーブルは、`{"りんご": 120}` と書きます。
+@scratch
+Scratch にはありません。リスト2つを組にする代わりになります。
+@task
+`hp` の辞書に `まほうつかい`（値は 60）を追加し、その値を表示してください。
+@starter
+hp = {"せんし": 120}
+@solution
+hp = {"せんし": 120}
+hp["まほうつかい"] = 60
+print(hp["まほうつかい"])
+@test
+{"out": "60"}
+@need
+\[\s*["']まほうつかい["']\s*\]\s*=
+`hp["まほうつかい"] = 60` の形で追加しよう
+
+## dict2 | 辞書をくり返す
+@explain
+`.items()` で、名前と値を一緒に取り出せます。
+
+```
+for name, yen in price.items():
+    print(f"{name}: {yen}円")
+```
+@luau
+`for k, v in pairs(t) do` にあたります。
+@scratch
+Scratch にはない便利な仕組みです。
+@task
+`price` の中身を、`りんご: 120円` の形で1行ずつ表示してください。
+@starter
+price = {"りんご": 120, "みかん": 80}
+@solution
+price = {"りんご": 120, "みかん": 80}
+for name, yen in price.items():
+    print(f"{name}: {yen}円")
+@test
+{"out": "りんご: 120円\nみかん: 80円"}
+@need
+\bfor\b
+`for` で取り出そう
+
+# 関数
+
+## def1 | 関数を作る
+@explain
+何度も使う処理には、名前を付けて**関数**にします。
+
+```
+def hello():
+    print("こんにちは")
+
+hello()
+hello()
+```
+@luau
+`function hello()` 〜 `end` は `def hello():` と字下げです。
+@scratch
+「ブロックを作る」です。
+@task
+`---` を表示する関数 `line` を作り、2回呼び出してください。
+@starter
+def line():
+
+@solution
+def line():
+    print("---")
+
+line()
+line()
+@test
+{"out": "---\n---"}
+@need
+def\s+line\s*\(
+`def line():` で関数を作ろう
+
+## def2 | 引数と戻り値
+@explain
+関数に値を渡すのが**引数**、結果を返すのが `return` です。
+
+```
+def add(a, b):
+    return a + b
+
+print(add(2, 3))   # 5
+```
+@luau
+Luau の引数と `return` と同じです。
+@scratch
+「ブロックを作る」の入力欄が引数です。戻り値は Scratch にはありません。
+@task
+2倍にして返す関数 `double` を作り、`double(21)` の結果を表示してください。
+@starter
+def double(n):
+
+@solution
+def double(n):
+    return n * 2
+
+print(double(21))
+@test
+{"out": "42"}
+@need
+\breturn\b
+`return` で結果を返そう
+@need
+double\(\s*21\s*\)
+`double(21)` を呼び出そう
+
+## def3 | 関数を組み合わせる
+@explain
+関数の中で `if` や `for` も使えます。引数には**初期値**も決められます。
+
+```
+def greet(name, mark="！"):
+    print(name + mark)
+
+greet("やあ")        # やあ！
+greet("やあ", "？")  # やあ？
+```
+@luau
+初期値は、Luau の `mark = mark or "！"` を簡単に書けるものです。
+@scratch
+ブロックの中にブロックを組み立てるのと同じです。
+@task
+関数 `judge(score)` を作り、60以上なら `"合格"`、それ以外は `"不合格"` を**返して**ください。`judge(75)` と `judge(30)` を表示します。
+@starter
+def judge(score):
+
+@solution
+def judge(score):
+    if score >= 60:
+        return "合格"
+    return "不合格"
+
+print(judge(75))
+print(judge(30))
+@test
+{"out": "合格\n不合格"}
+@need
+def\s+judge\s*\(
+関数 `judge` を作ろう
+@need
+\breturn\b
+`return` で返そう
+
+# エラーと例外
+
+## err1 | エラーを直す
+@explain
+エラーが出たら、**何行目か**と**種類**を見ます。
+
+- `SyntaxError` 書き方の間違い（`:` や `"` の忘れ）
+- `IndentationError` 字下げの間違い
+- `NameError` 作っていない名前を使った
+- `TypeError` 型が合わない
+@luau
+出力ウィンドウの赤い行を読むのと同じです。
+@scratch
+Scratch は形が合わないブロックがはまりませんが、Python は文字なので間違いが起きます。
+@task
+下のコードには間違いが3つあります。直して、`OK` が3回表示されるようにしてください。
+@starter
+count = 3
+for i in range(count)
+    print("OK)
+  print(""，end="")
+@solution
+count = 3
+for i in range(count):
+    print("OK")
+@test
+{"out": "OK\nOK\nOK"}
+
+## try | try と except
+@explain
+エラーが起きても止まらないようにできます。
+
+```
+try:
+    n = int("abc")
+except ValueError:
+    print("数ではありません")
+```
+@luau
+`pcall` にあたります。
+@scratch
+Scratch にはない仕組みです。
+@task
+入力が数なら2倍にして表示し、数でなければ `数を入れてね` と表示してください。
+@starter
+s = input("数は？")
+@solution
+s = input("数は？")
+try:
+    print(int(s) * 2)
+except ValueError:
+    print("数を入れてね")
+@test
+{"in": ["8"], "out": "16"}
+@test
+{"in": ["abc"], "out": "数を入れてね"}
+@need
+\bexcept\b
+`try` と `except` を使おう
+
+# 作品を作る
+
+## module | ライブラリを使う
+@explain
+`import` で、用意された道具を使えます。
+
+```
+import random
+print(random.randint(1, 6))   # サイコロ
+
+import math
+print(math.sqrt(16))          # 4.0
+```
+@luau
+`require` に近いです。`math.random(1, 6)` は `random.randint(1, 6)` です。
+@scratch
+「(1) から (6) までの乱数」や「拡張機能」にあたります。
+@task
+`math` を使って、`math.floor(7.8)` の結果を表示してください。
+@starter
+import math
+@solution
+import math
+print(math.floor(7.8))
+@test
+{"out": "7"}
+@need
+math\.floor
+`math.floor` を使おう
+
+## game | 数当てゲーム
+@explain
+これまでの知識でゲームが作れます。
+
+- `while True:` でくり返し
+- `input()` で予想を聞く
+- `if` で大きいか小さいか教える
+- 当たったら `break`
+
+本物のゲームでは `answer = random.randint(1, 100)` にします。ここでは判定のために答えを `37` にします。
+@luau
+`while true do` 〜 `break` と同じ組み立てです。
+@scratch
+「ずっと」の中で聞いて、当たったら止める形です。
+@task
+答えは `37`。予想が小さければ `もっと大きい`、大きければ `もっと小さい`、当たれば `正解` と表示して終わります。
+@starter
+answer = 37
+while True:
+    n = int(input("予想は？"))
+    break
+@solution
+answer = 37
+while True:
+    n = int(input("予想は？"))
+    if n < answer:
+        print("もっと大きい")
+    elif n > answer:
+        print("もっと小さい")
+    else:
+        print("正解")
+        break
+@test
+{"in": ["50", "25", "37"], "out": "もっと小さい\nもっと大きい\n正解"}
+@test
+{"in": ["37"], "out": "正解"}
+
+## class | クラス入門
+@explain
+**クラス**は、データと関数をまとめた「設計図」です。
+
+```
+class Cat:
+    def __init__(self, name):
+        self.name = name
+
+    def cry(self):
+        print(f"{self.name}: にゃー")
+
+tama = Cat("タマ")
+tama.cry()
+```
+
+`__init__` は作るときに呼ばれます。`self` は「自分自身」です。
+@luau
+メタテーブルで作るクラスが、専用の書き方になったものです。
+@scratch
+スプライトと、そのクローンの関係に似ています。
+@task
+`Dog` クラスを作り、`Dog("ポチ").cry()` で `ポチ: わん` と表示してください。
+@starter
+class Dog:
+
+@solution
+class Dog:
+    def __init__(self, name):
+        self.name = name
+
+    def cry(self):
+        print(f"{self.name}: わん")
+
+Dog("ポチ").cry()
+@test
+{"out": "ポチ: わん"}
+@need
+class\s+Dog
+`class Dog:` を作ろう
